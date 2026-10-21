@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library · HAII Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#why-haii">Why HAII</a>
+    <a href="index.html#about">About</a>
+    <a href="library.html" class="cta active" aria-current="page">Library</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="panel page-top" id="library">
+      <a class="brand" href="index.html" aria-label="HAII Library home">
+        <span><em>The HAII</em>Library</span>
+      </a>
+      <div class="eyebrow"><b>Library</b><i></i>All resources</div>
+      <div class="library-head">
+        <h1 class="display">Research, reading<br>and <span class="blue">tools</span>.</h1>
+        <p>Papers, books, articles and tools on how people think, decide and work alongside AI, each with a short summary and personal notes.</p>
+      </div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search the library..." aria-label="Search resources">
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="grid" id="grid" role="region" aria-label="Library resources"></div>
+      <div class="message" id="message">Loading resources...</div>
+    </section>
+
+    <footer>HAII Library · Where psychology meets technology</footer>
+  </div>
+
+  <script>
+    const CATEGORIES = ["All", "Research", "Article", "Book", "Video", "Paper", "Tool"];
+    let resources = [];
+    let activeCategory = "All";
+
+    const grid = document.getElementById("grid");
+    const message = document.getElementById("message");
+    const count = document.getElementById("count");
+    const search = document.getElementById("search");
+    const filters = document.getElementById("filters");
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    function renderFilters() {
+      filters.innerHTML = CATEGORIES.map(cat =>
+        `<button class="${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+      ).join("");
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const visible = resources
+        .filter(r => activeCategory === "All" || r.category === activeCategory)
+        .filter(r => !q || [r.title, r.description, r.notes, r.category]
+          .some(f => String(f ?? "").toLowerCase().includes(q)))
+        .sort((a, b) => String(b.dateAdded).localeCompare(String(a.dateAdded)) ||
+          Number(b.datePublished || 0) - Number(a.datePublished || 0));
+
+      count.textContent = `${visible.length} of ${resources.length} resources`;
+      message.textContent = visible.length ? "" : "No resources match your search.";
+
+      grid.innerHTML = visible.map(r => `
+        <article class="card">
+          <div class="tag"><i></i>${escapeHtml(r.category)}
+            ${r.datePublished ? `<span class="year">${escapeHtml(r.datePublished)}</span>` : ""}
+          </div>
+          <h3><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a></h3>
+          ${r.description ? `<p>${escapeHtml(r.description)}</p>` : ""}
+          ${r.notes ? `<p class="notes">${escapeHtml(r.notes)}</p>` : ""}
+          <a class="open" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Open resource ↗</a>
+        </article>
+      `).join("");
+    }
+
+    filters.addEventListener("click", e => {
+      const cat = e.target.dataset.cat;
+      if (!cat) return;
+      activeCategory = cat;
+      renderFilters();
+      render();
+    });
+    search.addEventListener("input", render);
+
+    renderFilters();
+    fetch("resources.json")
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        resources = Array.isArray(data) ? data : [];
+        render();
+      })
+      .catch(err => {
+        message.textContent = `Could not load resources.json (${err.message}).`;
+      });
+  </script>
+</body>
+</html>
