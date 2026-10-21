@@ -88,5 +88,15 @@
     "notes": "",
     "dateAdded": "2026-09-30",
     "datePublished": "2024"
+  },
+  {
+    "id": 10,
+    "title": "Agentic Enterprise: AI-Centric User to User-Centric AI",
+    "url": "https://arxiv.org/abs/2506.22893",
+    "category": "Paper",
+    "description": "Arpit Narechania (The Hong Kong University of Science and Technology), Alex Endert (Georgia Institute of Technology), and Atanu R Sinha (Adobe Research) argue for shifting enterprise AI from an AI-centric to a user-centric approach. They present six tenets for agentic success and discuss platform market mechanisms that align AI design and agent delivery with enterprise decision-makers' needs.",
+    "notes": "",
+    "dateAdded": "2026-10-01",
+    "datePublished": "2025"
   }
 ]
