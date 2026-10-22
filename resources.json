@@ -98,5 +98,25 @@
     "notes": "",
     "dateAdded": "2026-10-01",
     "datePublished": "2025"
+  },
+  {
+    "id": 11,
+    "title": "From Conversation to Orchestration: HCI Challenges and Opportunities in Interactive Multi-Agentic Systems",
+    "url": "https://doi.org/10.1145/3765766.3765795",
+    "category": "Paper",
+    "description": "Sarah Schömbs, Yan Zhang, Jorge Goncalves, and Wafa Johal examine how people interact with multi-agent AI systems. They identify HCI challenges around transparency, parallel work, emergent complexity, conflict resolution, mental models, trust, and explainability, and outline opportunities for human-centred design.",
+    "notes": "",
+    "dateAdded": "2026-10-21",
+    "datePublished": "2026"
+  },
+  {
+    "id": 12,
+    "title": "Estonia's AI Leap, and Where Spain Stands",
+    "url": "case-studies/estonia-ai-leap.html",
+    "category": "Case study",
+    "description": "How Estonia gave almost every upper secondary teacher and student AI tools, including a learning app designed to guide thinking rather than give answers. Covers the first-year results and compares Spain's plans: a public educational AI, pilots in Ceuta and Melilla, and AI in the Secondary and FP curriculum.",
+    "notes": "",
+    "dateAdded": "2026-10-22",
+    "datePublished": "2026"
   }
 ]

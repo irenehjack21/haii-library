@@ -97,7 +97,12 @@ nav a.cta:hover, nav a.cta.active { background: #215d5d; }
   margin-bottom: 28px;
 }
 .eyebrow b { color: var(--blue); font-weight: 500; }
-.eyebrow i { width: 28px; height: 1px; background: var(--faint); }
+.eyebrow i {
+  width: 30px;
+  height: 12px;
+  flex: 0 0 30px;
+  background: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 12'%3E%3Cpath d='M1 8 C6 8 7 2 13 2 S20 10 29 4' fill='none' stroke='%237d8f8a' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
 
 /* ---------- Buttons ---------- */
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -324,6 +329,34 @@ nav a.cta:hover, nav a.cta.active { background: #215d5d; }
 .purpose-card h3 { margin: 0 0 12px; font: 400 32px/1.05 var(--serif); }
 .purpose-card p { margin: 0; color: var(--muted); }
 .about-cta { margin-top: 28px; }
+
+/* ---------- Case study articles ---------- */
+.article > * { max-width: 860px; }
+.article .stat-grid, .article .table-wrap { max-width: none; }
+.article .back { display: inline-block; margin-bottom: 28px; font-size: 13px; color: var(--blue); text-decoration: none; }
+.article .back:hover { text-decoration: underline; }
+.article-title { font-size: clamp(48px, 6vw, 80px); margin-bottom: 32px; }
+.stat-grid { margin: 48px 0 8px; }
+.stat-grid .insight-card { min-height: 0; }
+.stat-grid h3 { font-size: 40px; }
+.article-section { margin-top: 72px; }
+.article-section h2 { font-size: clamp(40px, 4.5vw, 56px); margin-bottom: 28px; }
+.article-section p, .article-section li { color: var(--muted); }
+.article-section strong { color: var(--text); font-weight: 500; }
+.article-section ul { padding-left: 20px; margin: 0 0 18px; }
+.article-section li { margin-bottom: 10px; }
+.article-section a { color: var(--blue); }
+.article-section .why-callout { margin: 32px 0; }
+.article-section .purpose-card { margin: 32px 0; }
+.article-section .purpose-card ul { margin: 0; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.article table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.article th, .article td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.article tbody tr:last-child th, .article tbody tr:last-child td { border-bottom: 0; }
+.article thead th { background: var(--blue-soft); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+.article tbody th { font-weight: 500; white-space: nowrap; }
+.article td { color: var(--muted); }
+.sources li { font-size: 13px; }
 
 footer {
   text-align: center;
