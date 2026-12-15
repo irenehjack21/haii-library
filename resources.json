@@ -118,5 +118,15 @@
     "notes": "",
     "dateAdded": "2026-10-22",
     "datePublished": "2026"
+  },
+  {
+    "id": 13,
+    "title": "Aligning AI Deployment With Human Accountability",
+    "url": "https://thedecisionlab.com/big-problems/aligning-ai-deployment-with-human-accountability",
+    "category": "Article",
+    "description": "Maryam Sorkhou examines how AI can erode meaningful human accountability in consequential decisions through automation bias, fragmented responsibility and moral crumple zones. It proposes practical safeguards, including delaying AI input until people form an independent view, rewarding thoughtful overrides and creating clear reporting routes.",
+    "notes": "",
+    "dateAdded": "2026-12-15",
+    "datePublished": "2026"
   }
 ]
