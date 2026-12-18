@@ -236,7 +236,6 @@ nav a.cta:hover, nav a.cta.active { background: #215d5d; }
 }
 .filters button:hover { background: var(--beige); }
 .filters button.active { background: var(--blue); color: #fff; }
-.count { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 20px; }
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -264,7 +263,6 @@ nav a.cta:hover, nav a.cta.active { background: #215d5d; }
   color: var(--faint);
 }
 .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-.tag i { width: 18px; height: 1px; background: var(--faint); }
 .tag .year { margin-left: auto; font-weight: 400; }
 .card h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
 .card h3 a { text-decoration: none; }

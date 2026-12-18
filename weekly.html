@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A weekly, human-friendly digest of research and ideas on Human-AI Interaction.">
+  <title>Weekly Digest · HAII Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="weekly.css">
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#why-haii">Why HAII</a>
+    <a href="index.html#about">About</a>
+    <a href="weekly.html" class="cta active" aria-current="page">Weekly</a>
+    <a href="library.html">Library</a>
+  </nav>
+
+  <div class="wrap">
+    <main class="panel page-top weekly-page">
+      <a class="brand" href="index.html" aria-label="HAII Library home">
+        <span><em>The HAII</em>Library</span>
+      </a>
+
+      <section class="weekly-hero" aria-labelledby="weekly-title">
+        <div class="eyebrow"><b>Weekly</b><i></i>Human-AI interaction digest</div>
+        <div class="weekly-heading">
+          <div>
+            <p class="weekly-kicker">A little research worth your time</p>
+            <h1 class="display" id="weekly-title">The week in<br><span class="blue">human + AI</span>.</h1>
+          </div>
+          <p class="weekly-intro">A concise, approachable reading list on how people think, decide, learn and work alongside AI. Start with the overview, then explore the stories that catch your eye.</p>
+        </div>
+        <div class="weekly-overview" id="weekly-overview" aria-live="polite">
+          <span class="weekly-loading">Loading this week's digest…</span>
+        </div>
+      </section>
+
+      <section class="weekly-stories" aria-labelledby="stories-title">
+        <div class="weekly-section-head">
+          <div>
+            <div class="eyebrow"><b>Read</b><i></i>Ideas and evidence</div>
+            <h2 class="display" id="stories-title">This week's <span class="blue">stories</span>.</h2>
+          </div>
+          <p id="story-count" class="weekly-count"></p>
+        </div>
+        <div class="weekly-slider" aria-label="Weekly digest stories">
+          <div class="weekly-track" id="weekly-items" tabindex="0" aria-label="Stories. Use left and right arrow keys to navigate."></div>
+        </div>
+        <div class="slider-controls">
+          <div class="slider-dots" id="slider-dots" aria-label="Choose a story"></div>
+          <div class="slider-actions">
+            <span class="slider-position" id="slider-position" aria-live="polite"></span>
+            <button class="slider-arrow" id="slider-prev" type="button" aria-label="Previous story">←</button>
+            <button class="slider-arrow" id="slider-next" type="button" aria-label="Next story">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="weekly-pick" id="weekly-pick" aria-label="Pick of the week"></section>
+      <p class="weekly-editor-note">New issue each week · Sources are linked on every story.</p>
+    </main>
+    <footer>HAII Library · Where psychology meets technology</footer>
+  </div>
+
+  <script src="hai-digest/digest.js"></script>
+  <script>
+    const categoryNames = {
+      "Investigación": "Research",
+      "Práctica": "Practice",
+      "Ética": "Ethics",
+      "Comunidad": "Community",
+      "Industria": "Industry"
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderWeeklyDigest(digest) {
+      const overview = document.getElementById("weekly-overview");
+      const itemsContainer = document.getElementById("weekly-items");
+      const pickContainer = document.getElementById("weekly-pick");
+      if (!digest || !Array.isArray(digest.items)) {
+        overview.innerHTML = '<p class="weekly-error">This week\'s digest could not be loaded. Please try again later.</p>';
+        return;
+      }
+
+      overview.innerHTML = `
+        <div class="overview-date"><span class="overview-dot" aria-hidden="true"></span>${escapeHtml(digest.weekLabel)}</div>
+        <p>${escapeHtml(digest.glance)}</p>
+        <div class="overview-meta"><span>${digest.items.length} stories</span><span>Next edition · ${escapeHtml(digest.nextRun)}</span></div>
+      `;
+
+      document.getElementById("story-count").textContent = `${digest.items.length} stories · selected for you`;
+      itemsContainer.innerHTML = digest.items.map((item, index) => {
+        const category = categoryNames[item.category] || item.category;
+        return `
+          <article class="weekly-card" id="${escapeHtml(item.id)}">
+            <div class="weekly-card-top"><span class="weekly-category">${escapeHtml(category)}</span><span class="weekly-number">${String(index + 1).padStart(2, "0")}</span></div>
+            <h3>${escapeHtml(item.hook)}</h3>
+            ${item.stat ? `<div class="weekly-stat"><strong>${escapeHtml(item.stat)}</strong><span>${escapeHtml(item.statLabel)}</span></div>` : ""}
+            <p class="weekly-title">${escapeHtml(item.title)}</p>
+            <p class="weekly-summary">${escapeHtml(item.summary)}</p>
+            <div class="weekly-why"><strong>Why it matters</strong><p>${escapeHtml(item.why)}</p></div>
+            <div class="weekly-card-footer"><span>${escapeHtml(item.source)}<br>${escapeHtml(item.date)}</span><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">↗</span></a></div>
+          </article>
+        `;
+      }).join("");
+      setupWeeklySlider(itemsContainer);
+
+      const pick = digest.items.find(item => item.id === digest.pick?.id);
+      if (pick && digest.pick) {
+        pickContainer.innerHTML = `
+          <div class="pick-label"><span aria-hidden="true">✳</span> Editor's pick</div>
+          <div class="pick-content"><h2 class="display">${escapeHtml(pick.title)}</h2><p>${escapeHtml(digest.pick.reason)}</p></div>
+          <a class="btn primary" href="#${escapeHtml(pick.id)}">Explore this story ↓</a>
+        `;
+      }
+    }
+
+    function setupWeeklySlider(track) {
+      const dots = document.getElementById("slider-dots");
+      const position = document.getElementById("slider-position");
+      const previous = document.getElementById("slider-prev");
+      const next = document.getElementById("slider-next");
+      const cards = Array.from(track.children);
+      let activeIndex = 0;
+      let scrollFrame = 0;
+
+      dots.innerHTML = cards.map((_, index) =>
+        `<button type="button" aria-label="Go to story ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`
+      ).join("");
+
+      function goTo(index) {
+        activeIndex = Math.max(0, Math.min(index, cards.length - 1));
+        track.scrollTo({ left: cards[activeIndex].offsetLeft - track.offsetLeft, behavior: "smooth" });
+        updateControls();
+      }
+
+      function updateControls() {
+        Array.from(dots.children).forEach((dot, index) => {
+          dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
+        });
+        position.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+        previous.disabled = activeIndex === 0;
+        next.disabled = activeIndex === cards.length - 1;
+      }
+
+      function findActiveSlide() {
+        const trackCenter = track.scrollLeft + track.clientWidth / 2;
+        return cards.reduce((bestIndex, card, index) => {
+          const center = card.offsetLeft - track.offsetLeft + card.offsetWidth / 2;
+          const bestCenter = cards[bestIndex].offsetLeft - track.offsetLeft + cards[bestIndex].offsetWidth / 2;
+          return Math.abs(center - trackCenter) < Math.abs(bestCenter - trackCenter) ? index : bestIndex;
+        }, 0);
+      }
+
+      track.addEventListener("scroll", () => {
+        cancelAnimationFrame(scrollFrame);
+        scrollFrame = requestAnimationFrame(() => {
+          activeIndex = findActiveSlide();
+          updateControls();
+        });
+      }, { passive: true });
+      track.addEventListener("keydown", event => {
+        if (event.key === "ArrowRight") { goTo(activeIndex + 1); event.preventDefault(); }
+        if (event.key === "ArrowLeft") { goTo(activeIndex - 1); event.preventDefault(); }
+      });
+      dots.addEventListener("click", event => {
+        const index = Array.from(dots.children).indexOf(event.target);
+        if (index >= 0) goTo(index);
+      });
+      previous.addEventListener("click", () => goTo(activeIndex - 1));
+      next.addEventListener("click", () => goTo(activeIndex + 1));
+      updateControls();
+    }
+
+    renderWeeklyDigest(window.HAI_DIGEST);
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAI Digest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: full-height swipe carousel, one card per screen; intro card, one card per item, a closing pick card. */
+:root{
+  --bg:#eef0f4; --card:#ffffff; --fg:#161a24; --muted:#5a6272; --line:#d9dde6;
+  --c-inv:#2f5fd0; --c-ind:#b86a00; --c-eth:#c23a5c; --c-pra:#1f8a5b; --c-com:#7a4bc4;
+  --tint-inv:#e3ebfb; --tint-ind:#f9ecd5; --tint-eth:#f8e1e8; --tint-pra:#dcf1e6; --tint-com:#ece3f8;
+  --accent:#2f5fd0;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f121a; --card:#1a1f2b; --fg:#eceff6; --muted:#9aa3b6; --line:#2b3243;
+  --c-inv:#8aa9f5; --c-ind:#f0b259; --c-eth:#f08aa5; --c-pra:#6cd1a2; --c-com:#b996f0;
+  --tint-inv:#1e2a4a; --tint-ind:#3a2c12; --tint-eth:#41202c; --tint-pra:#163a2b; --tint-com:#2d2147;
+  --accent:#8aa9f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f121a; --card:#1a1f2b; --fg:#eceff6; --muted:#9aa3b6; --line:#2b3243;
+  --c-inv:#8aa9f5; --c-ind:#f0b259; --c-eth:#f08aa5; --c-pra:#6cd1a2; --c-com:#b996f0;
+  --tint-inv:#1e2a4a; --tint-ind:#3a2c12; --tint-eth:#41202c; --tint-pra:#163a2b; --tint-com:#2d2147;
+  --accent:#8aa9f5; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  display:flex;flex-direction:column;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:14px max(16px,env(safe-area-inset-left,0px)) 6px max(16px,env(safe-area-inset-right,0px))}
+header b{font-family:var(--display);font-size:15px;letter-spacing:.02em}
+header span{font-size:12px;color:var(--muted)}
+#track{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+  padding:8px max(16px,env(safe-area-inset-left,0px)) 8px max(16px,env(safe-area-inset-right,0px));
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#track::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(100%,460px);min-width:0;scroll-snap-align:center;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;
+  gap:14px;overflow-y:auto}
+.pill{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:99px;background:var(--tint);color:var(--c)}
+.pill i{font-style:normal;margin-left:8px;opacity:.8;text-transform:none;letter-spacing:0}
+.hook{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.15;text-wrap:balance;margin:0}
+.stat{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--tint)}
+.stat strong{font-family:var(--display);font-size:38px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);min-width:0}
+.title{font-size:13px;font-weight:600;color:var(--muted);margin:0}
+.sum{margin:0}
+.why{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.why b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.foot a{align-self:flex-start;font-weight:600;font-size:14px;color:var(--c);text-decoration:none;
+  border:1px solid var(--c);padding:8px 14px;border-radius:10px}
+.foot a:focus-visible,#track:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.intro .big{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.1;margin:0}
+.intro p{margin:0;font-size:16px}
+.hint{margin-top:auto;font-size:13px;color:var(--muted)}
+.pick{background:var(--tint-inv)}
+.pickbtn{align-self:flex-start;font:inherit;font-weight:600;color:var(--accent);background:none;
+  border:1px solid var(--accent);padding:8px 14px;border-radius:10px;cursor:pointer}
+#dots{display:flex;justify-content:center;gap:6px;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));flex-wrap:wrap}
+#dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+#dots button[aria-current="true"]{background:var(--accent);width:22px;border-radius:99px}
+#dots button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#track{scroll-behavior:auto}}
+</style>
+<style>body{margin:0}</style></head><body>
+
+<header><b>HAI Digest</b><span id="wk">Loading…</span></header>
+<main id="track" tabindex="0" aria-label="Weekly human-AI interaction research carousel"></main>
+<nav id="dots" aria-label="Card navigation"></nav>
+
+<script src="digest.js"></script>
+<script>
+var CATS={"Investigación":"inv","Industria":"ind","Ética":"eth","Práctica":"pra","Comunidad":"com"};
+var track=document.getElementById('track'),dots=document.getElementById('dots');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function tone(e,k){e.style.setProperty('--c','var(--c-'+k+')');e.style.setProperty('--tint','var(--tint-'+k+')')}
+function build(d){
+  document.getElementById('wk').textContent=d.weekLabel;
+  var cards=[];
+  var i0=el('section','card intro');
+  i0.appendChild(el('div','pill','Human-AI interaction'));
+  i0.lastChild.style.setProperty('--c','var(--accent)');i0.lastChild.style.setProperty('--tint','var(--tint-inv)');
+  i0.appendChild(el('h1','big',d.weekLabel));
+  i0.appendChild(el('p','',d.glance));
+  i0.appendChild(el('p','hint',d.items.length+' items · swipe left to read · next update '+d.nextRun));
+  cards.push(i0);
+  d.items.forEach(function(it){
+    var k=CATS[it.category]||'inv',c=el('section','card');c.id=it.id;tone(c,k);
+    var p=el('div','pill',it.category);if(it.bonus)p.appendChild(el('i','',it.bonus));c.appendChild(p);
+    c.appendChild(el('h2','hook',it.hook));
+    if(it.stat){var s=el('div','stat');s.appendChild(el('strong','',it.stat));s.appendChild(el('span','',it.statLabel));c.appendChild(s)}
+    c.appendChild(el('p','title',it.title));
+    c.appendChild(el('p','sum',it.summary));
+    var w=el('p','why');w.appendChild(el('b','','Why it matters'));w.appendChild(document.createTextNode(it.why));c.appendChild(w);
+    var f=el('div','foot');f.appendChild(el('span','',it.source+' · '+it.date));
+    var a=el('a','','Open source');a.href=it.url;a.target='_blank';a.rel='noopener';f.appendChild(a);c.appendChild(f);
+    cards.push(c)});
+  var pk=d.items.filter(function(x){return x.id===d.pick.id})[0];
+  var pc=el('section','card pick');pc.style.setProperty('--c','var(--accent)');pc.style.setProperty('--tint','var(--tint-inv)');
+  pc.appendChild(el('div','pill','Pick of the week'));
+  pc.appendChild(el('h2','hook',pk?pk.title:d.pick.id));
+  pc.appendChild(el('p','sum',d.pick.reason));
+  if(pk){var b=el('button','pickbtn','Go to that card');b.onclick=function(){go(d.items.indexOf(pk)+1)};pc.appendChild(b)}
+  cards.push(pc);
+  cards.forEach(function(c,i){track.appendChild(c);var b=el('button');b.setAttribute('aria-label','Card '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b)});
+  mark();
+}
+function cur(){var c=track.children;if(!c.length)return 0;var m=track.scrollLeft+track.clientWidth/2,best=0,bd=1e9;
+  for(var i=0;i<c.length;i++){var x=c[i].offsetLeft+c[i].offsetWidth/2-track.offsetLeft,dd=Math.abs(x-m);if(dd<bd){bd=dd;best=i}}return best}
+function mark(){var n=cur();[].forEach.call(dots.children,function(b,i){b.setAttribute('aria-current',i===n)})}
+function go(i){var c=track.children[i];if(!c)return;track.scrollTo({left:c.offsetLeft-track.offsetLeft-(track.clientWidth-c.offsetWidth)/2,behavior:'smooth'})}
+track.addEventListener('scroll',function(){mark()},{passive:true});
+track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(Math.min(cur()+1,track.children.length-1));e.preventDefault()}if(e.key==='ArrowLeft'){go(Math.max(cur()-1,0));e.preventDefault()}});
+if(window.HAI_DIGEST){build(window.HAI_DIGEST)}else{document.getElementById('wk').textContent='Could not load this week\u2019s digest.'}
+</script>
+</body></html>

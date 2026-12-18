@@ -26,6 +26,16 @@ A curated library of resources on Human-AI Interaction, behavioral psychology, a
 4. Commit and push to GitHub
 5. It auto-deploys to Vercel
 
+## How to update the weekly digest
+
+1. Open `hai-digest/digest.js` and update the `HAI_DIGEST` issue details (`weekOf`, `weekLabel`, `nextRun`, and `glance`).
+2. Replace or edit the entries in `items`. Each story includes a category, short hook, title, summary, why it matters, source, date, and URL; `stat` and `statLabel` are optional.
+3. Set `pick.id` to the `id` of one of the stories and update its `reason`.
+4. Save and preview `weekly.html`. The Weekly page and its homepage link use this data automatically.
+5. Commit and push to GitHub to publish the new issue.
+
+The digest page is designed as readable story cards on desktop and a single-column layout on phones. The digest is currently a latest-issue page; updating the data replaces the previous issue.
+
 ## Deployment
 
 Deploy to Vercel:

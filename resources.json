@@ -128,5 +128,15 @@
     "notes": "",
     "dateAdded": "2026-12-15",
     "datePublished": "2026"
+  },
+  {
+    "id": 14,
+    "title": "LLMorphism: When humans come to see themselves as language models",
+    "url": "https://arxiv.org/pdf/2605.05419",
+    "category": "Paper",
+    "description": "Valerio Capraro examines LLMorphism: the belief that human cognition works like a large language model. He explores how conversational AI may encourage people to project machine-like cognition onto humans, and considers the implications for work, education, responsibility, healthcare, creativity and human dignity.",
+    "notes": "",
+    "dateAdded": "2026-12-18",
+    "datePublished": "2026"
   }
 ]
