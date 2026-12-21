@@ -138,5 +138,15 @@
     "notes": "",
     "dateAdded": "2026-12-18",
     "datePublished": "2026"
+  },
+  {
+    "id": 15,
+    "title": "A Q&A with Amanda Askell, the lead author of Anthropic’s new Claude constitution",
+    "url": "https://www.fastcompany.com/91479037/anthropic-claude-amanda-askell-constitution-ai-chatbot",
+    "category": "Article",
+    "description": "Fast Company interviews Amanda Askell, Anthropic’s in-house philosopher and the lead author of Claude’s constitution. Askell discusses how values, ethics and constitutional principles are used to shape Claude’s personality and guide its behavior.",
+    "notes": "",
+    "dateAdded": "2026-12-21",
+    "datePublished": "2026"
   }
 ]
