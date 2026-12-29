@@ -4,7 +4,7 @@
     "title": "Guidelines for Human-AI Interaction",
     "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
     "category": "Paper",
-    "description": "Amershi et al. (CHI 2019) propose 18 validated design guidelines for how AI systems should behave during interaction with people.",
+    "description": "18 practical design guidelines for AI systems. Amershi et al. cover trust, feedback, errors and user control. Keywords: human-AI interaction, design guidelines, trust.",
     "notes": "",
     "dateAdded": "2026-09-25",
     "datePublished": "2019"
@@ -14,7 +14,7 @@
     "title": "Thinking, Fast and Slow",
     "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow",
     "category": "Book",
-    "description": "Daniel Kahneman on the two systems of thought and the cognitive biases that shape judgment and decision-making.",
+    "description": "Kahneman explains two ways the mind makes decisions. It explores fast intuition, slow reasoning and common biases. Keywords: cognitive bias, judgment, decision-making.",
     "notes": "",
     "dateAdded": "2026-09-25",
     "datePublished": "2011"
@@ -24,7 +24,7 @@
     "title": "People + AI Guidebook",
     "url": "https://pair.withgoogle.com/guidebook/",
     "category": "Tool",
-    "description": "Google PAIR's practical guide for designing human-centered AI products, covering mental models, trust, feedback and errors.",
+    "description": "A practical guide to designing AI products around people. It covers mental models, trust, feedback and mistakes. Keywords: human-centered AI, product design, explainability.",
     "notes": "",
     "dateAdded": "2026-09-25",
     "datePublished": "2019"
@@ -34,17 +34,17 @@
     "title": "APA Center for Behavioral Science and AI",
     "url": "https://www.centerforbehavioralscience.ai/",
     "category": "Research",
-    "description": "A new American Psychological Association initiative bringing stakeholders together to build human-centered AI, with evidence-based guidance and actionable frameworks for product decisions. Built on three commitments (ethics and privacy, health and well-being, equity and bias reduction), starting with youth digital well-being.",
+    "description": "The APA brings behavioural science and AI together. It offers practical, evidence-based guidance on privacy, wellbeing and fairness, starting with youth digital wellbeing. Keywords: behavioural science, ethics, wellbeing.",
     "notes": "",
     "dateAdded": "2026-09-25",
     "datePublished": "2026"
   },
   {
     "id": 5,
-    "title": "Robert Sapolsky: From Slime Mold to Superintelligence",
+    "title": "Sapolsky: From Slime Mold to Superintelligence",
     "url": "https://www.youtube.com/watch?v=2FI8b0xAFxw",
     "category": "Video",
-    "description": "Neuroscientist Robert Sapolsky in conversation with The Behavioral AI Institute, moving from simple biological systems to superintelligence and what behavioral science brings to thinking about AI.",
+    "description": "Sapolsky explores AI through the lens of biology and behaviour. The discussion moves from simple organisms to human decisions and superintelligence. Keywords: behavioural science, biology, AI.",
     "notes": "",
     "dateAdded": "2026-09-25",
     "datePublished": "2026"
@@ -54,7 +54,7 @@
     "title": "Appropriate Reliance on Generative AI: Research Synthesis",
     "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/03/GenAI_AppropriateReliance_Published2024-3-21.pdf",
     "category": "Research",
-    "description": "Passi, Dhanorkar and Vorvoreanu (Microsoft Research, 2024) synthesize around 50 papers on overreliance on generative AI. Appropriate reliance means accepting correct AI outputs and rejecting incorrect ones; the report covers the factors that drive overreliance and strategies to mitigate it.",
+    "description": "A synthesis of about 50 studies on when people should trust generative AI. It explains overreliance and offers ways to help users accept correct answers and reject wrong ones. Keywords: appropriate reliance, overreliance, trust.",
     "notes": "",
     "dateAdded": "2026-09-25",
     "datePublished": "2024"
@@ -64,7 +64,7 @@
     "title": "Relying on the Unreliable: The Impact of Language Models’ Reluctance to Express Uncertainty",
     "url": "https://aclanthology.org/2024.acl-long.198/",
     "category": "Paper",
-    "description": "Kaitlyn Zhou, Jena D. Hwang, Xiang Ren, and Maarten Sap (ACL 2024) study how language models communicate uncertainty and how this affects user reliance. They find models often remain overconfident, while users rely heavily on their answers even when uncertainty is signaled.",
+    "description": "This study examines how language models show uncertainty. It finds that confident answers can make users overtrust AI, even when a clear warning is present. Keywords: uncertainty, overtrust, language models.",
     "notes": "",
     "dateAdded": "2026-09-28",
     "datePublished": "2024"
@@ -74,7 +74,7 @@
     "title": "Advancing Social Intelligence in AI Agents: Technical Challenges and Open Questions",
     "url": "https://arxiv.org/search/?query=%22Advancing+Social+Intelligence+in+AI+Agents%3A+Technical+Challenges+and+Open+Questions%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
     "category": "Paper",
-    "description": "Leena Mathur, Paul Pu Liang, and Louis-Philippe Morency discuss the technical challenges and open questions in building socially intelligent AI agents, from perception and reasoning to interaction and evaluation.",
+    "description": "The paper explores what makes AI agents socially intelligent. It identifies key challenges in perception, reasoning and interaction, and lists open questions for research. Keywords: social intelligence, AI agents, evaluation.",
     "notes": "",
     "dateAdded": "2026-09-30",
     "datePublished": "2024"
@@ -84,7 +84,7 @@
     "title": "Your Brain on ChatGPT",
     "url": "https://www.media.mit.edu/projects/your-brain-on-chatgpt/overview/",
     "category": "Article",
-    "description": "MIT Media Lab explores how generative AI affects cognitive processes, attention, memory, and the way people think when relying on conversational AI systems.",
+    "description": "This MIT project explores how ChatGPT affects thinking, attention and memory. It asks whether regular use can change how people solve problems and learn. Keywords: cognition, memory, generative AI.",
     "notes": "",
     "dateAdded": "2026-09-30",
     "datePublished": "2024"
@@ -94,7 +94,7 @@
     "title": "Agentic Enterprise: AI-Centric User to User-Centric AI",
     "url": "https://arxiv.org/abs/2506.22893",
     "category": "Paper",
-    "description": "Arpit Narechania (The Hong Kong University of Science and Technology), Alex Endert (Georgia Institute of Technology), and Atanu R Sinha (Adobe Research) argue for shifting enterprise AI from an AI-centric to a user-centric approach. They present six tenets for agentic success and discuss platform market mechanisms that align AI design and agent delivery with enterprise decision-makers' needs.",
+    "description": "The authors propose six principles for user-centred enterprise AI. AI agents should support real decisions while staying useful to the people who manage and use them. Keywords: agentic AI, enterprise, user-centred design.",
     "notes": "",
     "dateAdded": "2026-10-01",
     "datePublished": "2025"
@@ -104,7 +104,7 @@
     "title": "From Conversation to Orchestration: HCI Challenges and Opportunities in Interactive Multi-Agentic Systems",
     "url": "https://doi.org/10.1145/3765766.3765795",
     "category": "Paper",
-    "description": "Sarah Schömbs, Yan Zhang, Jorge Goncalves, and Wafa Johal examine how people interact with multi-agent AI systems. They identify HCI challenges around transparency, parallel work, emergent complexity, conflict resolution, mental models, trust, and explainability, and outline opportunities for human-centred design.",
+    "description": "The paper reviews the challenges of systems that use several AI agents at once. Key topics include transparency, trust, conflict, mental models and human control. Keywords: multi-agent systems, orchestration, transparency.",
     "notes": "",
     "dateAdded": "2026-10-21",
     "datePublished": "2026"
@@ -114,7 +114,7 @@
     "title": "Estonia's AI Leap, and Where Spain Stands",
     "url": "case-studies/estonia-ai-leap.html",
     "category": "Case study",
-    "description": "How Estonia gave almost every upper secondary teacher and student AI tools, including a learning app designed to guide thinking rather than give answers. Covers the first-year results and compares Spain's plans: a public educational AI, pilots in Ceuta and Melilla, and AI in the Secondary and FP curriculum.",
+    "description": "Estonia gave teachers and students access to an AI tutor that supports thinking rather than giving answers. The case also compares this work with AI education plans in Spain. Keywords: education, AI tutor, national strategy.",
     "notes": "",
     "dateAdded": "2026-10-22",
     "datePublished": "2026"
@@ -124,7 +124,7 @@
     "title": "Aligning AI Deployment With Human Accountability",
     "url": "https://thedecisionlab.com/big-problems/aligning-ai-deployment-with-human-accountability",
     "category": "Article",
-    "description": "Maryam Sorkhou examines how AI can erode meaningful human accountability in consequential decisions through automation bias, fragmented responsibility and moral crumple zones. It proposes practical safeguards, including delaying AI input until people form an independent view, rewarding thoughtful overrides and creating clear reporting routes.",
+    "description": "Sorkhou explains how AI can weaken responsibility in important decisions. It suggests delays, independent judgment and clear routes for reporting problems. Keywords: accountability, automation bias, human oversight.",
     "notes": "",
     "dateAdded": "2026-12-15",
     "datePublished": "2026"
@@ -134,19 +134,29 @@
     "title": "LLMorphism: When humans come to see themselves as language models",
     "url": "https://arxiv.org/pdf/2605.05419",
     "category": "Paper",
-    "description": "Valerio Capraro examines LLMorphism: the belief that human cognition works like a large language model. He explores how conversational AI may encourage people to project machine-like cognition onto humans, and considers the implications for work, education, responsibility, healthcare, creativity and human dignity.",
+    "description": "This paper explores the idea that humans begin to see themselves as language models. It considers effects on work, education, responsibility and creativity. Keywords: cognition, AI perception, human identity.",
     "notes": "",
     "dateAdded": "2026-12-18",
     "datePublished": "2026"
   },
   {
     "id": 15,
-    "title": "A Q&A with Amanda Askell, the lead author of Anthropic’s new Claude constitution",
+    "title": "A Q&A with Askell, the lead author of Anthropic’s new Claude constitution",
     "url": "https://www.fastcompany.com/91479037/anthropic-claude-amanda-askell-constitution-ai-chatbot",
     "category": "Article",
-    "description": "Fast Company interviews Amanda Askell, Anthropic’s in-house philosopher and the lead author of Claude’s constitution. Askell discusses how values, ethics and constitutional principles are used to shape Claude’s personality and guide its behavior.",
+    "description": "Askell explains how Claude’s constitution shapes the chatbot’s values and behaviour. The interview covers ethics, personality and the use of principles in AI. Keywords: AI ethics, constitution, chatbot personality.",
     "notes": "",
     "dateAdded": "2026-12-21",
     "datePublished": "2026"
+  },
+  {
+    "id": 16,
+    "title": "Agency Plus Automation: Designing Artificial Intelligence into Interactive Systems",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6369770/#r11",
+    "category": "Paper",
+    "description": "Heer argues for AI that helps people act, rather than replacing them. His examples use shared task models to support control and learning in data analysis and translation. Keywords: agency, automation, human-AI collaboration.",
+    "notes": "",
+    "dateAdded": "2026-12-29",
+    "datePublished": "2019"
   }
 ]

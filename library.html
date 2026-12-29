@@ -22,7 +22,6 @@
     <a href="index.html#home">Home</a>
     <a href="index.html#why-haii">Why HAII</a>
     <a href="index.html#about">About</a>
-    <a href="weekly.html">Weekly</a>
     <a href="library.html" class="cta active" aria-current="page">Library</a>
   </nav>
 
@@ -36,14 +35,14 @@
         <h1 class="display">Research, reading<br>and <span class="blue">tools</span>.</h1>
       </div>
       <div class="controls">
-        <input id="search" type="search" placeholder="Search the library..." aria-label="Search resources">
         <div class="filters" id="filters"></div>
+        <input id="search" type="search" placeholder="" aria-label="Search resources">
       </div>
       <div class="grid" id="grid" role="region" aria-label="Library resources"></div>
       <div class="message" id="message">Loading resources...</div>
     </section>
 
-    <footer>HAII Library · Where psychology meets technology</footer>
+    <footer>HAII Library · <a href="mailto:human.ai.interaction.library@gmail.com">human.ai.interaction.library@gmail.com</a></footer>
   </div>
 
   <script>
@@ -86,17 +85,15 @@
         // Case studies live on this site, so open them in the same tab
         const external = /^https?:/.test(r.url);
         const linkAttrs = external ? ` target="_blank" rel="noopener"` : "";
-        const linkText = external ? "Open resource ↗" : "Read case study →";
         return `
-        <article class="card">
+        <a class="card" href="${escapeHtml(r.url)}"${linkAttrs}>
           <div class="tag">${escapeHtml(r.category)}
             ${r.datePublished ? `<span class="year">${escapeHtml(r.datePublished)}</span>` : ""}
           </div>
-          <h3><a href="${escapeHtml(r.url)}"${linkAttrs}>${escapeHtml(r.title)}</a></h3>
+          <h3>${escapeHtml(r.title)}</h3>
           ${r.description ? `<p>${escapeHtml(r.description)}</p>` : ""}
           ${r.notes ? `<p class="notes">${escapeHtml(r.notes)}</p>` : ""}
-          <a class="open" href="${escapeHtml(r.url)}"${linkAttrs}>${linkText}</a>
-        </article>
+        </a>
       `;
       }).join("");
     }
