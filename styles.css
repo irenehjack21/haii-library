@@ -446,17 +446,6 @@ nav a.cta:hover, nav a.cta.active { background: #215d5d; }
   .flip-card { height: 280px; }
   #about { padding: 40px 24px; }
 }
-@media (max-width: 600px) {
-  .why-intro h2 { font-size: clamp(38px, 12vw, 50px); }
-  .why-beats { padding-left: 14px; }
-  .why-beat { font-size: 16px; line-height: 1.55; }
-  .why-beat-lead { font-size: 20px; }
-  .insight-grid { width: 100%; grid-template-columns: minmax(0, 1fr); }
-  .flip-card { width: 100%; height: 260px; }
-  .insight-heading { font-size: 26px; }
-  .back-copy { font-size: 15px; }
-  #about { padding: 36px 18px; }
-}
 
 /* ---------- About layout ---------- */
 .about-purpose {
@@ -612,9 +601,7 @@ nav a.cta:hover, nav a.cta.active { background: #215d5d; }
   font-size: 13px;
   text-decoration: none;
 }
-.latest-link span:first-child {
-  position: relative;
-}
+.latest-link span:first-child { position: relative; }
 .latest-link span:first-child::after {
   content: "";
   position: absolute;
@@ -735,6 +722,138 @@ nav a.cta:hover, nav a.cta.active { background: #215d5d; }
   50% { translate: 0 -7px; }
 }
 
+/* ---------- Mobile/tablet overrides (desktop rules above are preserved) ---------- */
+@media (max-width: 1024px) {
+  .wrap { padding-left: 18px; padding-right: 18px; }
+  .panel { padding: 48px 48px; }
+  .panel.page-top { padding-top: 140px; }
+  .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-purpose { grid-template-columns: 1fr; gap: 36px; }
+}
+
+@media (max-width: 768px) {
+  body { font-size: 16px; line-height: 1.6; }
+  .wrap { padding: 12px 12px 32px; }
+  .panel,
+  .panel.page-top {
+    margin-bottom: 12px;
+    padding: 24px 20px;
+  }
+  .panel.page-top { padding-top: 120px; }
+
+  nav {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    min-height: 44px;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 4px;
+  }
+  nav a {
+    min-width: 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    padding: 8px 7px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .brand {
+    top: 76px;
+    left: 20px;
+  }
+  .brand svg { width: 28px; height: 28px; }
+  .brand span { font-size: 16px; }
+
+  .hero {
+    min-height: 100dvh;
+    padding-top: 150px;
+    padding-bottom: 32px;
+  }
+  .hero h1 { width: 100%; font-size: clamp(38px, 12vw, 56px); }
+  .typing-wrap { min-height: 2.5em; }
+  .typing-line { white-space: normal; }
+  .hero p {
+    margin: 24px auto 28px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .hero .buttons,
+  .buttons { width: 100%; flex-direction: column; align-items: stretch; }
+  .hero .buttons .btn,
+  .about-actions .about-cta,
+  .about-actions .latest-link {
+    width: 100%; min-height: 44px;
+    justify-content: center;
+  }
+  .scroll {
+    margin-top: 48px;
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+    text-align: center;
+  }
+  .dots { display: none; }
+
+  .library-head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .library-head h1,
+  .library-head h2 { font-size: clamp(38px, 12vw, 56px); }
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 0;
+  }
+  .controls input {
+    flex: 0 0 44px;
+    width: 100%;
+    min-height: 44px;
+  }
+  .filters { width: 100%; }
+  .filters button {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .card { min-width: 0; padding: 22px 20px; }
+  .card h3 { font-size: clamp(26px, 8vw, 30px); }
+  .card p { font-size: 16px; }
+
+  .why-intro { margin-bottom: 28px; }
+  .why-intro h2 { font-size: clamp(38px, 12vw, 50px); }
+  .why-beat { font-size: 16px; }
+  .insight-grid { grid-template-columns: minmax(0, 1fr); }
+  .flip-card { width: 100%; height: 260px; }
+  .back-copy { font-size: 16px; }
+  .card-hint { min-height: 44px; display: inline-flex; align-items: center; }
+
+  .about-purpose { gap: 28px; }
+  .about-purpose h2 { font-size: clamp(38px, 12vw, 56px); }
+  .about-purpose .about-lead { margin-top: 20px; font-size: 16px; }
+  .author-tags { padding-left: 54px; }
+  .author-tags span { min-height: 44px; padding: 8px 10px; font-size: 11px; }
+  .author-tooltip { left: 0; bottom: calc(100% + 10px); }
+  .about-actions { align-items: stretch; flex-direction: column; gap: 8px; }
+  .purpose-stage { min-height: 280px; width: 100%; }
+  .purpose-card { width: 100%; min-height: 210px; padding: 24px; }
+  .purpose-card h3 { font-size: 28px; }
+  .paper-card { display: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .scroll { animation: none; }
+  .paper-card { animation: none; }
+  .purpose-stage:hover .purpose-card { border-color: var(--line); box-shadow: 0 12px 34px rgba(44,122,123,0.08); }
+}
+
 /* ---------- Footer ---------- */
 footer {
   text-align: center;
@@ -745,10 +864,13 @@ footer {
   text-transform: none;
   color: var(--faint);
   padding: 24px 8px 12px;
+  overflow-wrap: anywhere;
 }
 footer a {
   color: inherit;
   text-decoration: none;
+  display: inline-block;
+  max-width: 100%;
 }
 footer a:hover,
 footer a:focus-visible {
@@ -776,31 +898,14 @@ footer a:focus-visible {
   .about-actions .about-cta,
   .about-actions .latest-link { width: 100%; min-height: 44px; justify-content: center; }
   .purpose-stage { min-height: 280px; }
-  .purpose-card { width: 82%; min-height: 210px; padding: 24px; }
+  .purpose-card { width: 100%; min-height: 210px; padding: 24px; }
   .purpose-card h3 { font-size: 28px; }
-  .paper-card { width: 96px; height: 118px; }
-  .paper-face { padding: 11px; }
-  .paper-face svg { width: 32px; height: 32px; }
-  .paper-paper { left: -1%; top: 18%; }
-  .paper-book { right: -1%; top: 5%; }
-  .paper-tool { display: none; }
-  .purpose-stage:hover .paper-paper { --fan-x: -18px; }
-  .purpose-stage:hover .paper-book { --fan-x: 18px; }
+  .paper-card { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .about-copy,
-  .purpose-stage,
-  .paper-card,
-  .paper-face,
-  .author-tooltip,
-  .author-avatar,
-  .about-cta,
-  .latest-link,
-  .purpose-card { transition: none; }
-  .paper-face { animation: none; }
-  .purpose-stage:hover .paper-paper,
-  .purpose-stage:hover .paper-book,
-  .purpose-stage:hover .paper-tool { --fan-x: 0px; --fan-y: 0px; }
+@media (hover: none), (pointer: coarse) {
+  .scroll { animation: none; }
+  .paper-card { animation: none; }
+  .purpose-stage:hover .purpose-card { border-color: var(--line); box-shadow: 0 12px 34px rgba(44,122,123,0.08); }
 }
 .author-line {
   max-width: 620px;

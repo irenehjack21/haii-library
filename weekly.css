@@ -51,6 +51,31 @@
 .pick-content p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 .weekly-pick .btn { white-space: nowrap; font-size: 12px; padding: 9px 14px; }
 .weekly-editor-note { margin: 28px 0 0; color: var(--faint); font-size: 11px; text-align: center; }
+/* ---------- Tablet and phone overrides (desktop rules remain unchanged) ---------- */
+@media (max-width: 1024px) {
+  .weekly-heading { grid-template-columns: 1fr; gap: 20px; }
+  .weekly-intro { max-width: 620px; }
+}
+
+@media (max-width: 768px) {
+  .weekly-page { padding-top: 120px; }
+  .weekly-heading h1 { font-size: clamp(42px, 13vw, 64px); }
+  .weekly-intro { font-size: 16px; line-height: 1.6; }
+  .weekly-overview { max-width: 100%; }
+  .weekly-overview p { font-size: 16px; }
+  .weekly-track { padding-left: 0; padding-right: 0; scroll-padding-inline: 0; }
+  .weekly-card { flex-basis: 100%; min-width: 0; }
+  .slider-controls { margin-left: 0; margin-right: 0; }
+  .slider-arrow { width: 44px; height: 44px; }
+  .slider-dots button { min-width: 44px; min-height: 44px; border-radius: 0; background: transparent; position: relative; }
+  .slider-dots button::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 6px; height: 6px; border-radius: 99px; background: var(--line); transform: translate(-50%, -50%); }
+  .slider-dots button[aria-current="true"]::after { width: 19px; background: var(--blue); }
+  .slider-dots button { width: 44px; height: 44px; }
+  .weekly-card-footer { flex-wrap: wrap; }
+  .weekly-card-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+  .weekly-pick .btn { min-height: 44px; }
+  .slider-dots { flex-wrap: wrap; max-width: calc(100% - 160px); }
+}
 @media (max-width: 860px) {
   .weekly-page { padding-top: 110px; }
   .weekly-heading { grid-template-columns: 1fr; gap: 20px; }
